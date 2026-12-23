@@ -22,6 +22,7 @@ import {
   SEED_YOUTUBE_VIDEOS,
 } from '../data/seedExtras';
 import { getDefaultSelectedDate } from '../lib/utils';
+import { fireConfetti } from '../lib/confetti';
 import { pullStateFromSupabase, pushStateToSupabase } from '../lib/supabase';
 
 const STORAGE_KEY = 'charan_os_state_v1';
@@ -101,7 +102,11 @@ function reducer(state: CharanState, action: Action): CharanState {
     case 'SET_SELECTED_DATE':
       return { ...state, selectedDate: action.date };
 
-    case 'TOGGLE_TASK':
+    case 'TOGGLE_TASK': {
+      const target = state.tasks.find((t) => t.id === action.taskId);
+      if (target && !target.completed) {
+        window.setTimeout(() => fireConfetti(), 0);
+      }
       return {
         ...state,
         tasks: state.tasks.map((t) =>
@@ -114,6 +119,7 @@ function reducer(state: CharanState, action: Action): CharanState {
             : t
         ),
       };
+    }
 
     case 'RESCHEDULE_TASK_NEXT': {
       const target = state.tasks.find((t) => t.id === action.taskId);
