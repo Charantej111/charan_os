@@ -77,7 +77,9 @@ type Action =
   | { type: 'SET_DAY_NOTE'; date: string; note: string }
   | { type: 'ADD_CUSTOM_TASK'; task: DailyTask }
   | { type: 'TOGGLE_BOOKMARK'; resourceId: string }
+  | { type: 'ADD_CASE_STUDY'; study: CaseStudy }
   | { type: 'UPDATE_CASE_STUDY'; study: CaseStudy }
+  | { type: 'DELETE_CASE_STUDY'; studyId: string }
   | { type: 'ADD_JOB'; job: JobApplication }
   | { type: 'UPDATE_JOB'; job: JobApplication }
   | { type: 'DELETE_JOB'; jobId: string }
@@ -154,12 +156,21 @@ function reducer(state: CharanState, action: Action): CharanState {
       };
     }
 
+    case 'ADD_CASE_STUDY':
+      return { ...state, caseStudies: [action.study, ...state.caseStudies] };
+
     case 'UPDATE_CASE_STUDY':
       return {
         ...state,
         caseStudies: state.caseStudies.map((cs) =>
           cs.id === action.study.id ? action.study : cs
         ),
+      };
+
+    case 'DELETE_CASE_STUDY':
+      return {
+        ...state,
+        caseStudies: state.caseStudies.filter((cs) => cs.id !== action.studyId),
       };
 
     case 'ADD_JOB':
