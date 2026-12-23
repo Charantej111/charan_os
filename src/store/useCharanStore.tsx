@@ -77,6 +77,8 @@ type Action =
   | { type: 'RESCHEDULE_TASK_NEXT'; taskId: string }
   | { type: 'SET_DAY_NOTE'; date: string; note: string }
   | { type: 'ADD_CUSTOM_TASK'; task: DailyTask }
+  | { type: 'UPDATE_TASK'; task: DailyTask }
+  | { type: 'DELETE_TASK'; taskId: string }
   | { type: 'TOGGLE_BOOKMARK'; resourceId: string }
   | { type: 'ADD_CASE_STUDY'; study: CaseStudy }
   | { type: 'UPDATE_CASE_STUDY'; study: CaseStudy }
@@ -151,6 +153,18 @@ function reducer(state: CharanState, action: Action): CharanState {
 
     case 'ADD_CUSTOM_TASK':
       return { ...state, tasks: [...state.tasks, action.task] };
+
+    case 'UPDATE_TASK':
+      return {
+        ...state,
+        tasks: state.tasks.map((t) => (t.id === action.task.id ? action.task : t)),
+      };
+
+    case 'DELETE_TASK':
+      return {
+        ...state,
+        tasks: state.tasks.filter((t) => t.id !== action.taskId),
+      };
 
     case 'TOGGLE_BOOKMARK': {
       const exists = state.bookmarkedResources.includes(action.resourceId);
