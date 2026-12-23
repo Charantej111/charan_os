@@ -72,6 +72,7 @@ function loadState(): CharanState {
 }
 
 type Action =
+  | { type: 'SET_USER_NAME'; name: string }
   | { type: 'SET_SELECTED_DATE'; date: string }
   | { type: 'TOGGLE_TASK'; taskId: string }
   | { type: 'RESCHEDULE_TASK_NEXT'; taskId: string }
@@ -101,6 +102,9 @@ type Action =
 
 function reducer(state: CharanState, action: Action): CharanState {
   switch (action.type) {
+    case 'SET_USER_NAME':
+      return { ...state, userName: action.name };
+
     case 'SET_SELECTED_DATE':
       return { ...state, selectedDate: action.date };
 

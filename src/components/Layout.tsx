@@ -85,7 +85,7 @@ export const Layout: React.FC<LayoutProps> = ({ active, onNavigate, children }) 
   };
 
   const SidebarBody = (
-    <div className="flex h-full flex-col justify-between px-4 py-5">
+    <div className="flex h-full flex-col justify-between px-4 py-5 overflow-y-auto gap-4">
       <div className="space-y-6">
         {/* Brand */}
         <button
