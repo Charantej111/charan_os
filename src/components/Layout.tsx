@@ -18,6 +18,7 @@ import {
   Play,
   RotateCcw,
   Settings,
+  Sparkles,
   Sun,
   X,
 } from 'lucide-react';
@@ -61,8 +62,10 @@ const QUICK_LINKS: { label: string; url: string; icon: React.ComponentType<{ cla
   { label: 'GitHub', url: 'https://github.com/Charantej111', icon: Github },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/', icon: Linkedin },
   { label: 'Coursera', url: 'https://www.coursera.org/', icon: GraduationCap },
-  { label: 'Gmail 1', url: 'https://mail.google.com/mail/u/0/#inbox', icon: Mail },
-  { label: 'Gmail 2', url: 'https://mail.google.com/mail/u/1/#inbox', icon: Mail },
+  { label: 'Personal', url: 'https://mail.google.com/mail/u/1/#inbox', icon: Mail },
+  { label: 'Career', url: 'https://mail.google.com/mail/u/0/#inbox', icon: Mail },
+  { label: 'ChatGPT', url: 'https://chatgpt.com/', icon: MessageSquareText },
+  { label: 'Gemini', url: 'https://gemini.google.com/', icon: Sparkles },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({ active, onNavigate, children }) => {
