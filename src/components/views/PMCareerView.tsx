@@ -3,6 +3,7 @@ import { ArrowUpRight, Calculator, Check, Plus, Trash2 } from 'lucide-react';
 import type { CaseStudy, JobApplication } from '../../types';
 import { useCharanStore } from '../../store/useCharanStore';
 import { cn, safeExternalUrl } from '../../lib/utils';
+import { Select } from '../ui/Select';
 
 type Tab = 'portfolio' | 'jobs' | 'interviews' | 'rice';
 
@@ -148,15 +149,22 @@ export const PMCareerView: React.FC = () => {
                 <p className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>{activeCase.subtitle}</p>
               </div>
               <div className="flex items-center gap-2">
-                <select value={activeCase.status} onChange={(e) => updateCaseField('status', e.target.value)} className="ed-input px-3 py-1.5 text-[12px] font-semibold">
-                  <option>Not Started</option>
-                  <option>Drafting</option>
-                  <option>Review</option>
-                  <option>Portfolio Ready</option>
-                </select>
-                <select value={activeCase.progress} onChange={(e) => updateCaseField('progress', Number(e.target.value))} className="ed-input px-3 py-1.5 text-[12px] font-bold tabular-nums">
-                  {[0, 10, 25, 40, 50, 75, 90, 100].map((v) => <option key={v} value={v}>{v}%</option>)}
-                </select>
+                <Select
+                  size="sm"
+                  value={activeCase.status}
+                  onChange={(v) => updateCaseField('status', v)}
+                  options={['Not Started', 'Drafting', 'Review', 'Portfolio Ready']}
+                  className="w-36"
+                  ariaLabel="Case study status"
+                />
+                <Select
+                  size="sm"
+                  value={String(activeCase.progress)}
+                  onChange={(v) => updateCaseField('progress', Number(v))}
+                  options={[0, 10, 25, 40, 50, 75, 90, 100].map((v) => ({ value: String(v), label: `${v}%` }))}
+                  className="w-20"
+                  ariaLabel="Case study progress"
+                />
               </div>
             </div>
 
@@ -191,13 +199,12 @@ export const PMCareerView: React.FC = () => {
             </div>
             <div className="sm:col-span-2">
               <label className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-soft)' }}>Source</label>
-              <select value={platform} onChange={(e) => setPlatform(e.target.value as JobApplication['platform'])} className="ed-input w-full px-2.5 py-2 text-[12.5px]">
-                <option>LinkedIn</option>
-                <option>Bayt</option>
-                <option>Naukri Gulf</option>
-                <option>Company Site</option>
-                <option>Referral</option>
-              </select>
+              <Select
+                value={platform}
+                onChange={(v) => setPlatform(v as JobApplication['platform'])}
+                options={['LinkedIn', 'Bayt', 'Naukri Gulf', 'Company Site', 'Referral']}
+                ariaLabel="Job source"
+              />
             </div>
             <div className="sm:col-span-3 flex gap-2">
               <input value={jobUrl} onChange={(e) => setJobUrl(e.target.value)} placeholder="Link (optional)" className="ed-input flex-1 min-w-0 px-3 py-2 text-[12.5px]" />
@@ -231,9 +238,14 @@ export const PMCareerView: React.FC = () => {
                       <td className="py-3 px-4 text-[12.5px]" style={{ color: 'var(--text-muted)' }}>{job.location}</td>
                       <td className="py-3 px-4 text-[12.5px]">{job.platform}</td>
                       <td className="py-3 px-4">
-                        <select value={job.status} onChange={(e) => dispatch({ type: 'UPDATE_JOB', job: { ...job, status: e.target.value as JobApplication['status'] } })} className="ed-input px-2.5 py-1 text-[12px] font-bold">
-                          <option>Saved</option><option>Applied</option><option>Screening</option><option>Interview</option><option>Offer</option><option>Rejected</option>
-                        </select>
+                        <Select
+                          size="sm"
+                          value={job.status}
+                          onChange={(v) => dispatch({ type: 'UPDATE_JOB', job: { ...job, status: v as JobApplication['status'] } })}
+                          options={['Saved', 'Applied', 'Screening', 'Interview', 'Offer', 'Rejected']}
+                          className="w-28"
+                          ariaLabel="Application status"
+                        />
                       </td>
                       <td className="py-3 px-4">
                         <input value={job.notes} onChange={(e) => dispatch({ type: 'UPDATE_JOB', job: { ...job, notes: e.target.value } })} placeholder="Add note…" className="w-full bg-transparent px-1.5 py-1 text-[12.5px] focus:outline-none" style={{ color: 'var(--text-muted)' }} />

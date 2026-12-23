@@ -3,6 +3,7 @@ import { Check, ChevronLeft, ChevronRight, Plus, Volume2 } from 'lucide-react';
 import type { GermanVocabCard } from '../../types';
 import { useCharanStore } from '../../store/useCharanStore';
 import { cn } from '../../lib/utils';
+import { Select } from '../ui/Select';
 
 const ARTICLE_COLOR: Record<string, string> = {
   der: '#3B82F6',
@@ -207,16 +208,19 @@ export const GermanAcademyView: React.FC = () => {
           <form onSubmit={handleAdd} className="ed-card p-4 space-y-2.5">
             <div className="text-[12.5px] font-bold">Add vocabulary card</div>
             <div className="grid grid-cols-12 gap-2">
-              <select
-                value={article}
-                onChange={(e) => setArticle(e.target.value as '' | 'der' | 'die' | 'das')}
-                className="col-span-3 ed-input px-2 py-2 text-[12.5px]"
-              >
-                <option value="">Article</option>
-                <option value="der">der</option>
-                <option value="die">die</option>
-                <option value="das">das</option>
-              </select>
+              <div className="col-span-3">
+                <Select
+                  value={article}
+                  onChange={(v) => setArticle(v as '' | 'der' | 'die' | 'das')}
+                  options={[
+                    { value: '', label: 'Article' },
+                    { value: 'der', label: 'der' },
+                    { value: 'die', label: 'die' },
+                    { value: 'das', label: 'das' },
+                  ]}
+                  ariaLabel="German noun article"
+                />
+              </div>
               <input
                 value={german}
                 onChange={(e) => setGerman(e.target.value)}

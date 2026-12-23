@@ -4,6 +4,7 @@ import type { TrackId } from '../../types';
 import { useCharanStore } from '../../store/useCharanStore';
 import { CURRICULUM_DAYS } from '../../data/curriculum';
 import { TRACK_META, TRACK_ORDER, cn, formatShortDate, safeExternalUrl } from '../../lib/utils';
+import { Select } from '../ui/Select';
 
 const CARD_PASTEL: Record<TrackId, { bg: string; ink: string }> = {
   pm: { bg: 'var(--pm-bg)', ink: 'var(--pm-ink)' },
@@ -85,17 +86,12 @@ export const RoadmapView: React.FC = () => {
           </div>
           <div className="sm:col-span-2">
             <label className="block text-[11px] font-bold text-[#6C6C78] mb-1">Track</label>
-            <select
+            <Select
               value={newTrack}
-              onChange={(e) => setNewTrack(e.target.value as TrackId)}
-              className="ed-input w-full px-2.5 py-2 text-[13px]"
-            >
-              {TRACK_ORDER.map((t) => (
-                <option key={t} value={t}>
-                  {TRACK_META[t].shortLabel}
-                </option>
-              ))}
-            </select>
+              onChange={(v) => setNewTrack(v as TrackId)}
+              options={TRACK_ORDER.map((t) => ({ value: t, label: TRACK_META[t].shortLabel }))}
+              ariaLabel="Task track"
+            />
           </div>
           <div className="sm:col-span-2">
             <label className="block text-[11px] font-bold text-[#6C6C78] mb-1">Date</label>
@@ -165,18 +161,17 @@ export const RoadmapView: React.FC = () => {
               className="ed-input pl-8 pr-3 py-1.5 text-[12.5px] w-48"
             />
           </div>
-          <select
+          <Select
             value={trackFilter}
-            onChange={(e) => setTrackFilter(e.target.value as TrackId | 'all')}
-            className="ed-input px-3 py-1.5 text-[12.5px]"
-          >
-            <option value="all">All tracks</option>
-            {TRACK_ORDER.map((t) => (
-              <option key={t} value={t}>
-                {TRACK_META[t].shortLabel}
-              </option>
-            ))}
-          </select>
+            onChange={(v) => setTrackFilter(v as TrackId | 'all')}
+            options={[
+              { value: 'all', label: 'All tracks' },
+              ...TRACK_ORDER.map((t) => ({ value: t, label: TRACK_META[t].shortLabel })),
+            ]}
+            className="w-36"
+            size="sm"
+            ariaLabel="Filter by track"
+          />
         </div>
       </div>
 
