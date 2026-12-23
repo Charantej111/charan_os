@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -24,6 +25,9 @@
   --shadow-card: 0 2px 14px -4px rgba(38, 32, 70, 0.06);
   --glow-1: rgba(222, 214, 250, 0.38);
   --glow-2: rgba(201, 242, 222, 0.28);
+  --chip-on-pastel: rgba(255, 255, 255, 0.72);
+  --chip-on-pastel-hover: rgba(255, 255, 255, 0.92);
+  --ring-offset: #FCFBFF;
 
   /* Light pastel track tokens */
   --pm-bg: #DED6FA;
@@ -44,6 +48,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg-page: #0B0C11;
   --bg-canvas: #0E0F15;
   --bg-sidebar-top: #13141C;
@@ -55,18 +60,21 @@
   --bg-pill-active: #F4F2FA;
   --text-pill-active: #12131A;
   --text-ink: #F2F2F7;
-  --text-muted: #A2A3B5;
-  --text-soft: #6F7185;
-  --border-hair: rgba(255, 255, 255, 0.07);
-  --border-input: rgba(255, 255, 255, 0.11);
-  --shadow-card: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+  --text-muted: #A6A8BA;
+  --text-soft: #7B7D92;
+  --border-hair: rgba(255, 255, 255, 0.08);
+  --border-input: rgba(255, 255, 255, 0.13);
+  --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
   --glow-1: rgba(107, 78, 230, 0.16);
   --glow-2: rgba(21, 143, 94, 0.1);
+  --chip-on-pastel: rgba(14, 15, 22, 0.42);
+  --chip-on-pastel-hover: rgba(14, 15, 22, 0.62);
+  --ring-offset: #171822;
 
   /* Deep velvet dark-mode jewel pastels */
   --pm-bg: #262044;
-  --pm-ink: #C5B6FF;
-  --pm-ring: #967BFF;
+  --pm-ink: #C9BAFF;
+  --pm-ring: #9A80FF;
 
   --en-bg: #142D25;
   --en-ink: #7AE3B5;

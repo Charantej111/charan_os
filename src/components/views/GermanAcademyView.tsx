@@ -129,7 +129,7 @@ export const GermanAcademyView: React.FC = () => {
                     }}
                     title="Listen to German pronunciation"
                     className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full cursor-pointer transition-transform hover:scale-105"
-                    style={{ backgroundColor: 'rgba(255,255,255,0.35)' }}
+                    style={{ backgroundColor: 'var(--chip-on-pastel)', color: 'var(--text-ink)' }}
                   >
                     <Volume2 className="h-4 w-4" />
                   </button>

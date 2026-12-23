@@ -255,7 +255,7 @@ export const RoadmapView: React.FC = () => {
                           <div className="flex items-center justify-between px-1">
                             <span
                               className="rounded-lg px-2 py-0.5 text-[10px] font-extrabold"
-                              style={{ backgroundColor: 'rgba(255,255,255,0.45)', color: 'var(--text-ink)' }}
+                              style={{ backgroundColor: 'var(--chip-on-pastel)', color: 'var(--text-ink)' }}
                             >
                               {TRACK_META[task.track].shortLabel}
                             </span>
@@ -285,7 +285,7 @@ export const RoadmapView: React.FC = () => {
                               onClick={() => dispatch({ type: 'TOGGLE_TASK', taskId: task.id })}
                               className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-bold cursor-pointer transition-colors"
                               style={{
-                                backgroundColor: task.completed ? 'var(--en-ring)' : 'rgba(255,255,255,0.55)',
+                                backgroundColor: task.completed ? 'var(--en-ring)' : 'var(--chip-on-pastel)',
                                 color: task.completed ? '#FFFFFF' : 'var(--text-ink)',
                               }}
                             >
@@ -298,7 +298,7 @@ export const RoadmapView: React.FC = () => {
                                 onClick={() => setEditingTask({ ...task })}
                                 title="Edit topic"
                                 className="flex h-6 w-6 items-center justify-center rounded-full cursor-pointer"
-                                style={{ backgroundColor: 'rgba(255,255,255,0.55)', color: c.ink }}
+                                style={{ backgroundColor: 'var(--chip-on-pastel)', color: c.ink }}
                               >
                                 <Pencil className="h-3 w-3" />
                               </button>
@@ -307,7 +307,7 @@ export const RoadmapView: React.FC = () => {
                                   href={url}
                                   target="_blank"
                                   rel="noreferrer"
-                                  style={{ backgroundColor: 'rgba(255,255,255,0.55)', color: c.ink }}
+                                  style={{ backgroundColor: 'var(--chip-on-pastel)', color: c.ink }}
                                   className="flex h-6 w-6 items-center justify-center rounded-full"
                                   title={task.resourceLabel}
                                 >
@@ -323,7 +323,7 @@ export const RoadmapView: React.FC = () => {
                                     href={extraUrl}
                                     target="_blank"
                                     rel="noreferrer"
-                                    style={{ backgroundColor: 'rgba(255,255,255,0.55)', color: c.ink }}
+                                    style={{ backgroundColor: 'var(--chip-on-pastel)', color: c.ink }}
                                     className="flex h-6 w-6 items-center justify-center rounded-full"
                                     title={res.label || `Source ${idx + 2}`}
                                   >

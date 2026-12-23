@@ -14,8 +14,8 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
   size = 44,
   stroke = 4.5,
   color,
-  trackColor = 'rgba(255,255,255,0.65)',
-  labelClassName = 'text-[10.5px] font-bold text-[#17171C]',
+  trackColor = 'rgba(128,128,148,0.22)',
+  labelClassName = 'text-[10.5px] font-bold',
 }) => {
   const clamped = Math.max(0, Math.min(100, value));
   const r = (size - stroke) / 2;

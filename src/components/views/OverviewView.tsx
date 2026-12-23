@@ -358,14 +358,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigate }) => {
                 <div className="relative z-10 flex items-center justify-between gap-2">
                   <span
                     className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold"
-                    style={{ backgroundColor: 'rgba(255,255,255,0.22)', color: 'var(--text-ink)' }}
+                    style={{ backgroundColor: 'var(--chip-on-pastel)', color: 'var(--text-ink)' }}
                   >
                     <Icon className="h-3.5 w-3.5" />
                     {p.pillText}
                   </span>
                   <span
                     className="rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums"
-                    style={{ backgroundColor: 'rgba(255,255,255,0.26)', color: 'var(--text-ink)' }}
+                    style={{ backgroundColor: 'var(--chip-on-pastel)', color: 'var(--text-ink)' }}
                   >
                     {p.tag}
                   </span>
@@ -460,7 +460,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigate }) => {
                             <span
                               className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
                               style={{
-                                backgroundColor: task.completed ? 'var(--en-ring)' : 'rgba(255,255,255,0.45)',
+                                backgroundColor: task.completed ? 'var(--en-ring)' : 'var(--chip-on-pastel)',
                                 color: task.completed ? '#FFFFFF' : 'var(--text-ink)',
                               }}
                             >
@@ -502,7 +502,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigate }) => {
                           }}
                           className="rounded-full px-2.5 py-0.5 text-[10.5px] font-bold cursor-pointer transition-colors"
                           style={{
-                            backgroundColor: task.completed ? 'var(--en-ring)' : 'rgba(255,255,255,0.32)',
+                            backgroundColor: task.completed ? 'var(--en-ring)' : 'var(--chip-on-pastel)',
                             color: task.completed ? '#FFFFFF' : 'var(--text-ink)',
                           }}
                         >
@@ -571,7 +571,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigate }) => {
                   style={{ backgroundColor: bg }}
                   className={cn(
                     'h-[18px] w-[18px] rounded-[5px] transition-transform hover:scale-125 cursor-pointer',
-                    selected && 'ring-2 ring-[#17171C] dark:ring-white ring-offset-1'
+                    selected && 'ring-2 ring-[#17171C] dark:ring-white ring-offset-1 ring-offset-[var(--ring-offset)]'
                   )}
                 />
               );

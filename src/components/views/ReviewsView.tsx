@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useCharanStore } from '../../store/useCharanStore';
 import { CURRICULUM_DAY_MAP } from '../../data/curriculum';
-import { TRACK_META, TRACK_ORDER, cn } from '../../lib/utils';
+import { TRACK_META, TRACK_ORDER } from '../../lib/utils';
 
 export const ReviewsView: React.FC = () => {
   const { state, dispatch } = useCharanStore();
@@ -30,69 +30,82 @@ export const ReviewsView: React.FC = () => {
   };
 
   return (
-    <div className="max-w-[1160px] mx-auto space-y-6">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E8E8E2]">
+    <div className="max-w-[1200px] mx-auto space-y-6">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="text-[12px] text-[#969690] mb-1">Saturday cadence · Weeks 1–12</div>
-          <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.025em] text-[#141413]">
+          <p className="text-[12px] font-bold mb-1" style={{ color: 'var(--pm-ring)' }}>
+            Saturday cadence · Weeks 1–12
+          </p>
+          <h1 className="text-[30px] font-extrabold tracking-[-0.03em]">
             Weekly Reviews
           </h1>
         </div>
-        <div className="text-[13px] text-[#5E5E59] tabular-nums">
-          Week {activeWeek}: {weekDone}/{weekTasks.length} tasks ({weekPct}%) · Avg {avgScore}/5
+        <div
+          className="rounded-full px-4 py-1.5 text-[12.5px] font-bold tabular-nums self-start sm:self-auto"
+          style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hair)', color: 'var(--text-muted)' }}
+        >
+          W{activeWeek}: {weekDone}/{weekTasks.length} ({weekPct}%) · Avg {avgScore}/5
         </div>
       </header>
 
-      <div className="flex items-center gap-1 overflow-x-auto border-b border-[#E8E8E2]">
-        {state.weeklyReviews.map((w) => (
-          <button
-            key={w.weekNumber}
-            onClick={() => setActiveWeek(w.weekNumber)}
-            className={cn(
-              'shrink-0 px-3 py-2 text-[12px] font-medium border-b-2 -mb-px transition-colors cursor-pointer tabular-nums',
-              activeWeek === w.weekNumber
-                ? 'border-[#141413] text-[#141413]'
-                : 'border-transparent text-[#969690] hover:text-[#141413]'
-            )}
-          >
-            Week {w.weekNumber}
-          </button>
-        ))}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+        {state.weeklyReviews.map((w) => {
+          const active = activeWeek === w.weekNumber;
+          return (
+            <button
+              key={w.weekNumber}
+              onClick={() => setActiveWeek(w.weekNumber)}
+              className="shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-bold cursor-pointer transition-all tabular-nums"
+              style={{
+                backgroundColor: active ? 'var(--bg-pill-active)' : 'var(--bg-card)',
+                color: active ? 'var(--text-pill-active)' : 'var(--text-muted)',
+                border: '1px solid var(--border-hair)',
+              }}
+            >
+              W{w.weekNumber}
+            </button>
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 panel p-5 space-y-4">
+        <div className="lg:col-span-5 ed-card p-6 space-y-4">
           <div>
-            <div className="text-[11.5px] text-[#969690] tabular-nums">{review.dateRange}</div>
-            <h2 className="mt-0.5 text-[16px] font-semibold text-[#141413]">{review.theme}</h2>
+            <div className="text-[11.5px] font-bold tabular-nums" style={{ color: 'var(--text-soft)' }}>
+              {review.dateRange}
+            </div>
+            <h2 className="mt-1 text-[17px] font-extrabold">{review.theme}</h2>
           </div>
 
-          <div className="divide-y divide-[#F0F0EB]">
+          <div className="divide-y" style={{ borderColor: 'var(--border-hair)' }}>
             {TRACK_ORDER.map((id) => (
               <div key={id} className="flex items-center justify-between py-3">
-                <span className="text-[13px] text-[#141413]">{TRACK_META[id].shortLabel}</span>
-                <div className="flex items-center gap-1">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <button
-                      key={n}
-                      onClick={() => update({ scores: { ...review.scores, [id]: n } })}
-                      className={cn(
-                        'h-7 w-7 rounded-[6px] border text-[12px] font-medium tabular-nums cursor-pointer transition-colors',
-                        review.scores[id] === n
-                          ? 'bg-[#141413] border-[#141413] text-white'
-                          : 'bg-white border-[#E2E2DA] text-[#5E5E59] hover:border-[#C8C8C0]'
-                      )}
-                    >
-                      {n}
-                    </button>
-                  ))}
+                <span className="text-[13px] font-semibold">{TRACK_META[id].shortLabel}</span>
+                <div className="flex items-center gap-1.5">
+                  {[1, 2, 3, 4, 5].map((n) => {
+                    const selected = review.scores[id] === n;
+                    return (
+                      <button
+                        key={n}
+                        onClick={() => update({ scores: { ...review.scores, [id]: n } })}
+                        className="h-8 w-8 rounded-[10px] border text-[12px] font-bold tabular-nums cursor-pointer transition-colors"
+                        style={{
+                          backgroundColor: selected ? 'var(--bg-pill-active)' : 'var(--bg-card-soft)',
+                          borderColor: selected ? 'var(--bg-pill-active)' : 'var(--border-hair)',
+                          color: selected ? 'var(--text-pill-active)' : 'var(--text-muted)',
+                        }}
+                      >
+                        {n}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="lg:col-span-7 panel p-6 space-y-5">
+        <div className="lg:col-span-7 ed-card p-6 space-y-5">
           {(
             [
               ['wins', 'Wins & breakthroughs', 'What clicked this week?'],
@@ -101,13 +114,15 @@ export const ReviewsView: React.FC = () => {
             ] as const
           ).map(([field, label, placeholder]) => (
             <div key={field} className="space-y-1.5">
-              <label className="block text-[12px] font-medium text-[#5E5E59]">{label}</label>
+              <label className="block text-[12px] font-bold" style={{ color: 'var(--text-soft)' }}>
+                {label}
+              </label>
               <textarea
                 rows={4}
                 value={review[field]}
                 onChange={(e) => update({ [field]: e.target.value })}
                 placeholder={placeholder}
-                className="input-clean w-full px-3.5 py-2.5 text-[13px] leading-relaxed"
+                className="ed-input w-full px-3.5 py-2.5 text-[13px] leading-relaxed"
               />
             </div>
           ))}

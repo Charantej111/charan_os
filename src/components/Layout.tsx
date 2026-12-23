@@ -130,24 +130,24 @@ export const Layout: React.FC<LayoutProps> = ({ active, onNavigate, children }) 
         >
           <button
             onClick={() => setTheme('light')}
-            className={cn(
-              'flex-1 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-bold transition-all cursor-pointer',
-              theme === 'light'
-                ? 'bg-white text-[#17171C] shadow-xs'
-                : 'text-[#8C8CA0] hover:text-white'
-            )}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-bold transition-all cursor-pointer"
+            style={{
+              backgroundColor: theme === 'light' ? 'var(--bg-card)' : 'transparent',
+              color: theme === 'light' ? 'var(--text-ink)' : 'var(--text-soft)',
+              boxShadow: theme === 'light' ? '0 1px 4px rgba(0,0,0,0.08)' : 'none',
+            }}
           >
             <Sun className="h-3.5 w-3.5" />
             Light
           </button>
           <button
             onClick={() => setTheme('dark')}
-            className={cn(
-              'flex-1 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-bold transition-all cursor-pointer',
-              theme === 'dark'
-                ? 'bg-[#262838] text-white shadow-xs'
-                : 'text-[#6C6C78] hover:text-[#17171C]'
-            )}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-[11.5px] font-bold transition-all cursor-pointer"
+            style={{
+              backgroundColor: theme === 'dark' ? '#282A3A' : 'transparent',
+              color: theme === 'dark' ? '#FFFFFF' : 'var(--text-soft)',
+              boxShadow: theme === 'dark' ? '0 1px 4px rgba(0,0,0,0.35)' : 'none',
+            }}
           >
             <Moon className="h-3.5 w-3.5" />
             Dark

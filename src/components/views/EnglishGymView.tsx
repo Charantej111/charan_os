@@ -243,7 +243,7 @@ export const EnglishGymView: React.FC = () => {
                     setSelectedAttemptId(null);
                   }}
                   className="rounded-full px-3.5 py-2 text-[12px] font-bold cursor-pointer"
-                  style={{ backgroundColor: 'rgba(255,255,255,0.45)' }}
+                  style={{ backgroundColor: 'var(--chip-on-pastel)', color: 'var(--text-ink)' }}
                 >
                   Clear attempts
                 </button>
