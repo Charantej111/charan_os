@@ -828,6 +828,23 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onNavigate }) => {
                 </a>
               )}
 
+              {(drawerTask.extraResources ?? []).map((res, idx) => {
+                const extraUrl = safeExternalUrl(res.url);
+                if (!extraUrl) return null;
+                return (
+                  <a
+                    key={idx}
+                    href={extraUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ed-btn-soft w-full py-2.5 text-[13px] inline-flex items-center justify-center gap-1.5"
+                  >
+                    Open {res.label || `Source ${idx + 2}`}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                );
+              })}
+
               {!drawerTask.completed && (
                 <button
                   onClick={() => {

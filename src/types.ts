@@ -23,6 +23,11 @@ export interface ResourceItem {
   description: string;
 }
 
+export interface TaskResource {
+  label: string;
+  url: string;
+}
+
 export interface DailyTask {
   id: string;
   dayNumber: number;
@@ -34,6 +39,7 @@ export interface DailyTask {
   resourceId?: string;
   resourceLabel?: string;
   resourceUrl?: string;
+  extraResources?: TaskResource[];
   estMinutes: number;
   completed: boolean;
   completedAt?: string;

@@ -314,6 +314,23 @@ export const RoadmapView: React.FC = () => {
                                   <ArrowUpRight className="h-3 w-3" />
                                 </a>
                               )}
+                              {(task.extraResources ?? []).map((res, idx) => {
+                                const extraUrl = safeExternalUrl(res.url);
+                                if (!extraUrl) return null;
+                                return (
+                                  <a
+                                    key={idx}
+                                    href={extraUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    style={{ backgroundColor: 'rgba(255,255,255,0.55)', color: c.ink }}
+                                    className="flex h-6 w-6 items-center justify-center rounded-full"
+                                    title={res.label || `Source ${idx + 2}`}
+                                  >
+                                    <ArrowUpRight className="h-3 w-3" />
+                                  </a>
+                                );
+                              })}
                             </div>
                           </div>
                         </div>
@@ -403,24 +420,83 @@ export const RoadmapView: React.FC = () => {
                 />
               </div>
 
-              <div>
-                <label className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-soft)' }}>Resource label</label>
-                <input
-                  value={editingTask.resourceLabel ?? ''}
-                  onChange={(e) => setEditingTask({ ...editingTask, resourceLabel: e.target.value || undefined })}
-                  placeholder="e.g., Atlassian PRD Guide"
-                  className="ed-input w-full px-3 py-2 text-[13px]"
-                />
-              </div>
+              <div className="space-y-2.5 pt-1">
+                <div className="flex items-center justify-between">
+                  <label className="text-[11px] font-bold" style={{ color: 'var(--text-soft)' }}>
+                    Sources / Resources
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setEditingTask({
+                        ...editingTask,
+                        extraResources: [...(editingTask.extraResources ?? []), { label: '', url: '' }],
+                      })
+                    }
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-bold cursor-pointer"
+                    style={{ backgroundColor: 'var(--pm-bg)', color: 'var(--pm-ink)' }}
+                  >
+                    <Plus className="h-3 w-3" /> Add source
+                  </button>
+                </div>
 
-              <div>
-                <label className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-soft)' }}>Resource URL</label>
-                <input
-                  value={editingTask.resourceUrl ?? ''}
-                  onChange={(e) => setEditingTask({ ...editingTask, resourceUrl: e.target.value || undefined })}
-                  placeholder="https://…"
-                  className="ed-input w-full px-3 py-2 text-[13px]"
-                />
+                <div className="rounded-[14px] p-3 space-y-2" style={{ backgroundColor: 'var(--bg-card-soft)' }}>
+                  <input
+                    value={editingTask.resourceLabel ?? ''}
+                    onChange={(e) => setEditingTask({ ...editingTask, resourceLabel: e.target.value || undefined })}
+                    placeholder="Source 1 label (e.g., Atlassian PRD Guide)"
+                    className="ed-input w-full px-3 py-1.5 text-[12.5px]"
+                  />
+                  <input
+                    value={editingTask.resourceUrl ?? ''}
+                    onChange={(e) => setEditingTask({ ...editingTask, resourceUrl: e.target.value || undefined })}
+                    placeholder="https://…"
+                    className="ed-input w-full px-3 py-1.5 text-[12.5px]"
+                  />
+                </div>
+
+                {(editingTask.extraResources ?? []).map((res, idx) => (
+                  <div key={idx} className="rounded-[14px] p-3 space-y-2" style={{ backgroundColor: 'var(--bg-card-soft)' }}>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10.5px] font-bold" style={{ color: 'var(--text-soft)' }}>
+                        Source {idx + 2}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setEditingTask({
+                            ...editingTask,
+                            extraResources: (editingTask.extraResources ?? []).filter((_, i) => i !== idx),
+                          })
+                        }
+                        className="opacity-60 hover:opacity-100 hover:text-[#D94862] cursor-pointer"
+                        aria-label="Remove source"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <input
+                      value={res.label}
+                      onChange={(e) => {
+                        const list = [...(editingTask.extraResources ?? [])];
+                        list[idx] = { ...list[idx], label: e.target.value };
+                        setEditingTask({ ...editingTask, extraResources: list });
+                      }}
+                      placeholder={`Source ${idx + 2} label`}
+                      className="ed-input w-full px-3 py-1.5 text-[12.5px]"
+                    />
+                    <input
+                      value={res.url}
+                      onChange={(e) => {
+                        const list = [...(editingTask.extraResources ?? [])];
+                        list[idx] = { ...list[idx], url: e.target.value };
+                        setEditingTask({ ...editingTask, extraResources: list });
+                      }}
+                      placeholder="https://…"
+                      className="ed-input w-full px-3 py-1.5 text-[12.5px]"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
 

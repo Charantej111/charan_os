@@ -5,8 +5,12 @@ import {
   CalendarDays,
   CheckCircle2,
   Clapperboard,
+  Github,
+  GraduationCap,
   Home,
   Languages,
+  Linkedin,
+  Mail,
   Menu,
   MessageSquareText,
   Moon,
@@ -51,6 +55,14 @@ const TRACK_MENU: {
   { id: 'english', track: 'english', label: 'English Gym', bgVar: 'var(--en-bg)', inkVar: 'var(--en-ink)', icon: MessageSquareText },
   { id: 'german', track: 'german', label: 'German A1', bgVar: 'var(--de-bg)', inkVar: 'var(--de-ink)', icon: Languages },
   { id: 'youtube', track: 'youtube', label: 'BC by Charan', bgVar: 'var(--yt-bg)', inkVar: 'var(--yt-ink)', icon: Clapperboard },
+];
+
+const QUICK_LINKS: { label: string; url: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { label: 'GitHub', url: 'https://github.com/Charantej111', icon: Github },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/', icon: Linkedin },
+  { label: 'Coursera', url: 'https://www.coursera.org/', icon: GraduationCap },
+  { label: 'Gmail 1', url: 'https://mail.google.com/mail/u/0/#inbox', icon: Mail },
+  { label: 'Gmail 2', url: 'https://mail.google.com/mail/u/1/#inbox', icon: Mail },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({ active, onNavigate, children }) => {
@@ -208,6 +220,35 @@ export const Layout: React.FC<LayoutProps> = ({ active, onNavigate, children }) 
               </button>
             );
           })}
+        </div>
+
+        {/* Quick Access Links */}
+        <div className="space-y-1.5">
+          <div className="px-2.5 text-[11px] font-semibold" style={{ color: 'var(--text-soft)' }}>
+            Quick access
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 px-0.5">
+            {QUICK_LINKS.map((link) => {
+              const Icon = link.icon;
+              return (
+                <a
+                  key={link.label}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-[11px] px-2.5 py-1.5 text-[11px] font-bold transition-all hover:-translate-y-0.5"
+                  style={{
+                    backgroundColor: 'var(--bg-card)',
+                    color: 'var(--text-ink)',
+                    border: '1px solid var(--border-hair)',
+                  }}
+                >
+                  <Icon className="h-3.5 w-3.5 opacity-75 shrink-0" />
+                  <span className="truncate">{link.label}</span>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </div>
 
