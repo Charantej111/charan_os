@@ -3,7 +3,7 @@ import { ArrowUpRight, Check, Pencil, Plus, Search, Trash2, X } from 'lucide-rea
 import type { DailyTask, TrackId } from '../../types';
 import { useCharanStore } from '../../store/useCharanStore';
 import { CURRICULUM_DAYS } from '../../data/curriculum';
-import { TRACK_META, TRACK_ORDER, cn, formatShortDate, safeExternalUrl } from '../../lib/utils';
+import { TRACK_META, TRACK_ORDER, cn, formatShortDate, normalizeUrl, safeExternalUrl } from '../../lib/utils';
 import { Select } from '../ui/Select';
 
 const CARD_PASTEL: Record<TrackId, { bg: string; ink: string }> = {
@@ -27,6 +27,8 @@ export const RoadmapView: React.FC = () => {
 
   // Edit drawer state
   const [editingTask, setEditingTask] = useState<DailyTask | null>(null);
+  const [editError, setEditError] = useState('');
+  const [saveNotice, setSaveNotice] = useState<{ text: string; week?: number } | null>(null);
 
   const filteredDays = useMemo(
     () => CURRICULUM_DAYS.filter((d) => (selectedWeek === 0 ? true : d.weekNumber === selectedWeek)),
@@ -57,17 +59,46 @@ export const RoadmapView: React.FC = () => {
 
   const handleSaveEdit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingTask || !editingTask.title.trim()) return;
+    if (!editingTask) return;
+    const cleanTitle = editingTask.title.trim();
+    if (!cleanTitle) {
+      setEditError('Title is required.');
+      return;
+    }
+
     const dayObj = CURRICULUM_DAYS.find((d) => d.date === editingTask.date) ?? CURRICULUM_DAYS[0];
-    dispatch({
-      type: 'UPDATE_TASK',
-      task: {
-        ...editingTask,
-        title: editingTask.title.trim(),
-        dayNumber: dayObj.dayNumber,
-      },
-    });
+    const cleanMinutes = Math.max(1, Number(editingTask.estMinutes) || 30);
+    const cleanExtra = (editingTask.extraResources ?? [])
+      .map((r) => ({
+        label: r.label.trim(),
+        url: normalizeUrl(r.url) ?? r.url.trim(),
+      }))
+      .filter((r) => r.label.length > 0 || r.url.length > 0);
+
+    const updated: DailyTask = {
+      ...editingTask,
+      title: cleanTitle,
+      description: editingTask.description.trim(),
+      date: dayObj.date,
+      dayNumber: dayObj.dayNumber,
+      estMinutes: cleanMinutes,
+      resourceLabel: editingTask.resourceLabel?.trim() || undefined,
+      resourceUrl: normalizeUrl(editingTask.resourceUrl) ?? (editingTask.resourceUrl?.trim() || undefined),
+      extraResources: cleanExtra.length > 0 ? cleanExtra : undefined,
+    };
+
+    dispatch({ type: 'UPDATE_TASK', task: updated });
+    setEditError('');
     setEditingTask(null);
+
+    const movedWeek = selectedWeek !== 0 && dayObj.weekNumber !== selectedWeek;
+    setSaveNotice({
+      text: movedWeek
+        ? `Saved "${cleanTitle}" — moved to Week ${dayObj.weekNumber} (${formatShortDate(dayObj.date)}).`
+        : `Saved changes to "${cleanTitle}".`,
+      week: movedWeek ? dayObj.weekNumber : undefined,
+    });
+    window.setTimeout(() => setSaveNotice(null), 4500);
   };
 
   return (
@@ -192,6 +223,27 @@ export const RoadmapView: React.FC = () => {
           />
         </div>
       </div>
+
+      {saveNotice && (
+        <div
+          className="rounded-[16px] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px] font-bold"
+          style={{ backgroundColor: 'var(--en-bg)', color: 'var(--en-ink)' }}
+        >
+          <span>{saveNotice.text}</span>
+          {saveNotice.week && (
+            <button
+              onClick={() => {
+                setSelectedWeek(saveNotice.week!);
+                setSaveNotice(null);
+              }}
+              className="rounded-full px-3 py-1 text-[11px] font-bold cursor-pointer"
+              style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-ink)' }}
+            >
+              View Week {saveNotice.week}
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Color-Coded Day Rows */}
       <div className="ed-card divide-y overflow-hidden" style={{ borderColor: 'var(--border-hair)' }}>
@@ -349,6 +401,7 @@ export const RoadmapView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex justify-end">
           <div className="fixed inset-0 bg-black/35 backdrop-blur-[2px]" onClick={() => setEditingTask(null)} />
           <form
+            noValidate
             onSubmit={handleSaveEdit}
             className="relative z-10 w-full max-w-[420px] h-full p-6 flex flex-col justify-between shadow-2xl overflow-y-auto"
             style={{ backgroundColor: 'var(--bg-card)', borderLeft: '1px solid var(--border-hair)' }}
@@ -399,8 +452,8 @@ export const RoadmapView: React.FC = () => {
                   <label className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-soft)' }}>Minutes</label>
                   <input
                     type="number"
-                    min={5}
-                    step={5}
+                    min={1}
+                    step={1}
                     value={editingTask.estMinutes}
                     onChange={(e) => setEditingTask({ ...editingTask, estMinutes: Number(e.target.value) })}
                     className="ed-input w-full px-3 py-2 text-[13px] tabular-nums"
@@ -501,6 +554,11 @@ export const RoadmapView: React.FC = () => {
             </div>
 
             <div className="pt-5 space-y-2.5">
+              {editError && (
+                <p className="rounded-[10px] px-3 py-2 text-[12px] font-bold" style={{ backgroundColor: 'var(--yt-bg)', color: 'var(--yt-ink)' }}>
+                  {editError}
+                </p>
+              )}
               <button type="submit" className="ed-btn-dark w-full py-2.5 text-[13px] cursor-pointer">
                 Save changes
               </button>

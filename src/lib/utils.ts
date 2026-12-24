@@ -152,8 +152,17 @@ export function calcCurrentStreak(tasks: DailyTask[]): number {
   return streak;
 }
 
+export function normalizeUrl(url?: string): string | undefined {
+  const trimmed = url?.trim();
+  if (!trimmed) return undefined;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(trimmed)) return `https://${trimmed}`;
+  return undefined;
+}
+
 export function safeExternalUrl(url?: string): string | undefined {
-  if (!url) return undefined;
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  const normalized = normalizeUrl(url);
+  if (!normalized) return undefined;
+  if (/^https?:\/\//i.test(normalized)) return normalized;
   return undefined;
 }
